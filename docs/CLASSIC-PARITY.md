@@ -18,8 +18,8 @@ Compared on 2026-10-05 against the retained Classic 1.1.0 source in core/ and co
 | Minimap behaviour | Not ported: original mouse-wheel handler and hidden calendar, zoom and map controls. Current port only styles borders. Native client functionality may already cover some behaviour. |
 | UI suppression | Not ported: original error-message filtering, hidden PvP/group/absent-party indicators and player/pet hit text. These affect information, not just appearance. |
 | Masque | Button styling yields when Masque is loaded. Current rule is broader than Classic, which yielded with Masque plus Bartender/Dominos. |
-| Bartender flyouts/art bars | Not specifically integrated in this change. Native SpellFlyout handling remains; LAB flyouts and Bartender decorative bar art require a separate review. |
+| Bartender bar artwork | 0.1.5-beta tints the optional Blizzard Artwork caps and bar trim. Native SpellFlyout styling is available. LAB flyouts have no dedicated styling. |
 
-## Live check for 0.1.4-beta
+## Live check for 0.1.5-beta
 
 With Lorti and Bartender enabled, and Masque disabled for this check: /reload, then /lorti status. Confirm dark borders on occupied/empty buttons and pet buttons; change pages, move an ability, change a Bartender profile and enable another bar. Check keybind/macro labels, cooldowns, equipped indicators and pet autocast remain correct. Enter and leave combat, cast with mouse and keybinds, and report the first Lua/blocked-action error. Offline mocks cannot establish rendering or taint safety.

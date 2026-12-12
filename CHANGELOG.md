@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5-beta — 2026-12-12
+
+- Style Bartender4 stance and totem buttons and darken its optional Blizzard Artwork.
+- Darken Classic UI Forever's action bar panels, gryphons, minimap trim and target and focus trim.
+- Keep the default Blizzard UI styling available when using the stock layout.
+- Update the project screenshot with the Ironforge layout.
+
 ## 0.1.4-beta — 2026-10-07
 
 - Add Lorti styling for Bartender4 action and pet buttons, including later-created action buttons and border texture resets.

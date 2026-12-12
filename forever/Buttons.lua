@@ -79,7 +79,9 @@ local function applyBartender()
         for button in pairs(library:GetAllButtons()) do
             if ns.Safe(button) and button.GetName then
                 local name = button:GetName()
-                if name and name:match("^BT4Button%d+$") then style(button, true) end
+                if name and (name:match("^BT4Button%d+$") or name:match("^BT4TotemButton%d+$")) then
+                    style(button, true)
+                end
             end
         end
         if watchedLibrary ~= library then
@@ -91,6 +93,7 @@ local function applyBartender()
         for i = 1, 120 do style(_G["BT4Button" .. i], true) end
     end
     for i = 1, 10 do style(_G["BT4PetButton" .. i], true) end
+    for i = 1, 10 do style(_G["BT4StanceButton" .. i], true) end
 end
 
 local function apply()

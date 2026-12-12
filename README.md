@@ -1,10 +1,11 @@
 # Lorti UI Forever
 
-![Lorti action buttons in game](docs/images/action-buttons.png)
+![Lorti UI Forever with Bartender4 and Classic UI Forever in Ironforge](docs/images/action-buttons.png)
 
 - Dark borders and glossy buttons for WoW Forever.
-- Supports Blizzard action buttons and Bartender4 action and pet buttons.
+- Supports Blizzard action buttons and Bartender4 action, pet, stance and totem buttons.
 - Styles supported unit frames, minimap borders and buff icons.
+- Tints Classic UI Forever bar artwork and Bartender4's optional Blizzard bar artwork.
 - Separate options for windows, bags, tooltips and more.
 - Open **Settings > AddOns > Lorti UI Forever**, then `/reload` after changes.
 - Bartender keeps its own text settings. Masque takes priority for button skins.

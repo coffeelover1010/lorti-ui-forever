@@ -218,3 +218,37 @@ assert ns.counts.buttons == 0
 lua, ns = runtime(BT_SETUP + '; LibStub = nil')
 assert ns.counts.buttons == 2
 print('PASS: Bartender discovery, reset hooks, text ownership, Masque and combat deferral.')
+
+# Known UI artwork uses explicit decorative fields and handles Bartender art enabled later.
+KNOWN_UI_SETUP = BT_SETUP + r'''
+setupObjects()
+BT4StanceButton1 = makeBT('BT4StanceButton1')
+lab:CreateButton(1, 'BT4TotemButton1')
+ForeverClassicUIBar = {
+    pieces = { object('Texture') }, maxLevel = { object('Texture') },
+    pageEdge = object('Texture'), leftCap = object('Texture'),
+}
+MinimapBackdrop = { fcui = { ring = object('Texture') } }
+TargetFrame = { TargetFrameContainer = { fcui = { artFoot = object('Texture') } } }
+local art = {}
+function art:OnEnable() BlizzardArtLeftCap = object('Texture') end
+Bartender4 = { GetModule = function(_, name) assert(name == 'BlizzardArt'); return art end }
+function enableBartenderArt() art:OnEnable() end
+'''
+KNOWN_UI_CHECKS = r'''
+assert(PlayerFrame.PlayerFrameContainer.FrameTexture.color[1] == 0.05)
+assert(ActionButton1.normal.texture:find('gloss'))
+assert(ForeverClassicUIBar.pieces[1].color[1] == 0.35)
+assert(ForeverClassicUIBar.leftCap.color[1] == 0.35)
+assert(MinimapBackdrop.fcui.ring.color[1] == 0.05)
+assert(TargetFrame.TargetFrameContainer.fcui.artFoot.color[1] == 0.05)
+assert(BT4StanceButton1.normal.texture:find('gloss'))
+assert(BT4TotemButton1.normal.texture:find('gloss'))
+assert(OtherAddonButton2.normal.texture == nil)
+assert(BT4StanceButton1.Name.alpha == nil)
+enableBartenderArt()
+drain()
+assert(BlizzardArtLeftCap.color[1] == 0.35)
+'''
+lua, ns = runtime(KNOWN_UI_SETUP)
+lua.execute(KNOWN_UI_CHECKS)

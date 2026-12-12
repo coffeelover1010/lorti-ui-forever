@@ -52,7 +52,37 @@ local function decorate(frame)
     end
 end
 
+local function applyClassicBar()
+    local bar = ns.Resolve("ForeverClassicUIBar")
+    if not bar then return end
+    for _, texture in ipairs(bar.pieces or {}) do ns.Tint(texture, 0.35) end
+    for _, texture in ipairs(bar.maxLevel or {}) do ns.Tint(texture, 0.35) end
+    ns.Tint(bar.pageEdge, 0.35)
+    ns.Tint(bar.leftCap, 0.35)
+    ns.Tint(bar.rightCap, 0.35)
+end
+
+local bartenderArt = {
+    "BlizzardArtTex0", "BlizzardArtTex1", "BlizzardArtTex1b",
+    "BlizzardArtTex2", "BlizzardArtTex3", "BlizzardArtTex3b",
+    "BlizzardArtLeftCap", "BlizzardArtRightCap", "BlizzardArtModernBorder",
+}
+
+local function applyBartenderArt()
+    local bartender = _G.Bartender4
+    if not bartender or not bartender.GetModule then return end
+    local art = bartender:GetModule("BlizzardArt", true)
+    if not art then return end
+    ns.Hook(art, "OnEnable", ns.Queue)
+    ns.Hook(art, "ApplyConfig", ns.Queue)
+    for _, name in ipairs(bartenderArt) do ns.Tint(ns.Resolve(name), 0.35) end
+end
+
 local function apply()
+    applyClassicBar()
+    applyBartenderArt()
+    ns.Tint(ns.Resolve("TargetFrame.TargetFrameContainer.fcui.artFoot"), 0.05)
+    ns.Tint(ns.Resolve("FocusFrame.TargetFrameContainer.fcui.artFoot"), 0.05)
     for _, path in ipairs(dark) do ns.Tint(ns.Resolve(path), 0.05) end
     for _, path in ipairs(medium) do ns.Tint(ns.Resolve(path), 0.35) end
     for i = 1, 4 do
@@ -110,6 +140,13 @@ local function applyMinimap()
     "MinimapCompassTexture", "MinimapCompassTextureUnderlay", "MinimapBorder", "MiniMapMailBorder",
     }) do ns.Tint(ns.Resolve(path), 0.05) end
     decorate(ns.Resolve("MinimapCluster.BorderTop"))
+    ns.Tint(ns.Resolve("MinimapBackdrop.fcui.ring"), 0.05)
+    local cluster = ns.Resolve("MinimapCluster")
+    if cluster and cluster.GetChildren then
+        for _, child in ipairs({ cluster:GetChildren() }) do
+            if ns.Safe(child) and child.fcui then ns.Tint(child.fcui.borderTop, 0.05) end
+        end
+    end
 end
 
 table.insert(ns.modules, { option = "windows", apply = applyWindows })
